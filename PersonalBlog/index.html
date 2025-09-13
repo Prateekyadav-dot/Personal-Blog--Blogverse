@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prateek'Blog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #9ca3af;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(120deg, var(--primary), #7c3aed);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            animation: fadeIn 1s ease;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--secondary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover {
+            transform: perspective(1000px) rotateY(0);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #4b5563;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Section visibility */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Blog Section */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 4rem 0 2rem;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .blog-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .card-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--secondary);
+            gap: 5px;
+        }
+
+        .read-more i {
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Article Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            margin: 2rem;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-body h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .modal-body .meta {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-body .content {
+            line-height: 1.8;
+            color: #4b5563;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .sidebar-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .about-me {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .about-me h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .about-me p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(120deg, var(--primary), #7c3aed);
+            padding: 2rem;
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+        }
+
+        .newsletter h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+        }
+
+        .newsletter-form button {
+            padding: 0.8rem 1.5rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #0da271;
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: rgba(16, 185, 129, 0.2);
+            border-radius: 5px;
+            color: white;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+            }
+            
+            .sidebar-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                position: relative;
+            }
+            
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(120deg, var(--primary), #7c3aed);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                display: none;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                max-height: 95vh;
+            }
+        }
+
+        /* Dark mode toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background-color: #111827;
+            color: #f3f4f6;
+        }
+
+        body.dark-mode .blog-card,
+        body.dark-mode .about-me,
+        body.dark-mode .contact-form,
+        body.dark-mode .modal-content {
+            background: #1f2937;
+        }
+
+        body.dark-mode .hero h1,
+        body.dark-mode .card-content h3,
+        body.dark-mode .about-me h3,
+        body.dark-mode .section-title,
+        body.dark-mode .modal-body h2,
+        body.dark-mode .form-group label {
+            color: #f9fafb;
+        }
+
+        body.dark-mode .card-content p,
+        body.dark-mode .about-me p {
+            color: #d1d5db;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea {
+            background: #374151;
+            border-color: #4b5563;
+            color: #f9fafb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Blog<span>Verse</span></div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" data-section="home" class="nav-link active">Home</a></li>
+                    <li><a href="#" data-section="articles" class="nav-link">Articles</a></li>
+                    <li><a href="#" data-section="categories" class="nav-link">Categories</a></li>
+                    <li><a href="#" data-section="about" class="nav-link">About</a></li>
+                    <li><a href="#" data-section="contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <div id="home" class="section active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to My Personal Blog</h1>
+                <p>Join me on a journey through thoughts, ideas, and experiences. Here I share my perspectives on technology, design, travel, and personal growth.</p>
+                <a href="#" class="btn" data-section="articles">Explore Articles</a>
+            </div>
+            <div class="hero-image">
+                <img src="photo_2025-09-13_11-53-08.jpg" alt="Blog Image">
+            </div>
+        </section>
+
+        <!-- Recent Articles Preview -->
+        <h2 class="section-title">Latest Articles</h2>
+        <div class="blog-container" id="recentArticles">
+            <!-- Articles will be loaded here by JavaScript -->
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-container">
+                <div class="about-me">
+                    <h3>About Me</h3>
+                    <p>Hello! I'm Prateek Yadav, a web developer and content creator with a passion for technology, travel, and photography. This blog is where I share my experiences and insights.</p>
+                    <div class="social-links">
+                        <a href="#" onclick="showSocialAlert('Twitter')"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/itz_prateek_yadav_3.14?igsh=MWczMTluMG5lbmlkdw=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/prateek-yadav-09ab6b2a2"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/Prateekyadav-dot/"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="newsletter">
+                    <h3>Subscribe to Newsletter</h3>
+                    <p>Stay updated with our latest articles and news. No spam, ever.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="success-message" id="newsletterSuccess">
+                        Thank you for subscribing! 🎉
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Articles Section -->
+    <div id="articles" class="section">
+        <h2 class="section-title">All Articles</h2>
+        <div class="blog-container" id="allArticles">
+            <!-- All articles will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div id="categories" class="section">
+        <h2 class="section-title">Browse by Category</h2>
+        <div class="blog-container" id="categoriesContainer">
+            <!-- Categories will be loaded here -->
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="section">
+        <div class="contact-container">
+            <h2 class="section-title">About Me</h2>
+            <div class="contact-form">
+                <h3>Prateek Yadav</h3>
+                <p>I'm a passionate web developer and content creator with over 2 years of experience in the tech industry. I love exploring new technologies, traveling to different countries, and capturing moments through photography.</p>
+                
+                <h4>My Journey</h4>
+                <p>Started as a frontend developer in 2023, I've worked with various companies helping them build amazing web experiences. Along the way, I've traveled to over 5 cities, each journey teaching me something new about life, culture, and perspective.</p>
+                
+                <h4>What I Write About</h4>
+                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--gray);">
+                    <li>Web Development & Technology Trends</li>
+                    <li>Travel Experiences & Tips</li>
+                    <li>Photography Techniques</li>
+                    <li>Personal Growth & Productivity</li>
+                </ul>
+                
+                <p>Thank you for visiting my blog. I hope you find something that inspires you!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="section">
+        <div class="contact-container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-form">
+                <p style="margin-bottom: 2rem; color: var(--gray);">I'd love to hear from you! Whether you have a question, suggestion, or just want to say hello, feel free to reach out.</p>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="message" required placeholder="Tell me what's on your mind..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="">
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <div class="meta">
+                    <span id="modalDate"></span>
+                    <span id="modalCategory"></span>
+                </div>
+                <div class="content" id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>BlogVerse</h4>
+                <p>A personal blog sharing thoughts on technology, travel, and creativity.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a data-section="home">Home</a></li>
+                    <li><a data-section="articles">Articles</a></li>
+                    <li><a data-section="categories">Categories</a></li>
+                    <li><a data-section="about">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Categories</h4>
+                <ul class="footer-links">
+                    <li><a onclick="filterByCategory('Technology')">Technology</a></li>
+                    <li><a onclick="filterByCategory('Travel')">Travel</a></li>
+                    <li><a onclick="filterByCategory('Photography')">Photography</a></li>
+                    <li><a onclick="filterByCategory('Personal Growth')">Personal Growth</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a data-section="contact">Email</a></li>
+                    <li><a href="https://www.instagram.com/itz_prateek_yadav_3.14?igsh=MWczMTluMG5lbmlkdw==">Instagram</a></li>
+                    <li><a href="https://github.com/Prateekyadav-dot/">Github</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 BlogVerse. All rights reserved.</p>
+
+            <h4>Created by Prateek Yadav</h4>
+        </div>
+    </footer>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script>
+        // Articles Data
+        const articles = [
+            {
+                id: 1,
+                title: "The Future of Web Development",
+                excerpt: "Exploring the latest trends and technologies that are shaping the future of web development.",
+                content: `
+                    <p>Web development is evolving at an unprecedented pace. From artificial intelligence integration to progressive web applications, the landscape of web development continues to transform how we build and interact with digital experiences.</p>
+                    
+                    <h3>Key Trends to Watch</h3>
+                    <p>As we move forward, several technologies are becoming increasingly important:</p>
+                    
+                    <p><strong>1. AI-Powered Development:</strong> Machine learning and AI are revolutionizing how we write code, debug applications, and optimize user experiences. Tools like GitHub Copilot and automated testing frameworks are becoming essential parts of the developer toolkit.</p>
+                    
+                    <p><strong>2. Web Assembly:</strong> WebAssembly is enabling near-native performance in web browsers, opening doors to complex applications that were previously impossible to run efficiently in the browser.</p>
+                    
+                    <p><strong>3. Edge Computing:</strong> Moving computation closer to users through edge networks is reducing latency and improving user experiences globally.</p>
+                    
+                    <p>The future of web development is bright and full of possibilities. As developers, staying curious and continuously learning will be key to thriving in this dynamic field.</p>
+                `,
+                image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                category: "Technology",
+                date: "2023-12-01"
+            },
+            {
+                id: 2,
+                title: "My Journey Through Southeast Asia",
+                excerpt: "A personal account of my three months backpacking through beautiful Southeast Asian countries.",
+                content: `
+                    <p>Southeast Asia has always held a special place in my heart. The vibrant cultures, stunning landscapes, and incredible hospitality of the people make it a perfect destination for any traveler seeking adventure and self-discovery.</p>
+                    
+                    <h3>The Route</h3>
+                    <p>My journey took me through six countries over three months:</p>
+                    
+                    <p><strong>Thailand:</strong> Starting in Bangkok, the energy and chaos of the city was overwhelming yet exhilarating. The floating markets, golden temples, and street food culture provided an incredible introduction to Southeast Asian life.</p>
+                    
+                    <p><strong>Vietnam:</strong> From the bustling streets of Ho Chi Minh City to the serene beauty of Ha Long Bay, Vietnam offered a perfect blend of history, culture, and natural beauty. The Vietnamese coffee culture is something I'll never forget.</p>
+                    
+                    <p><strong>Cambodia:</strong> Angkor Wat at sunrise remains one of the most spiritual experiences of my life. The resilience and kindness of the Cambodian people taught me valuable lessons about human strength.</p>
+                    
+                    <p>Each country offered unique experiences that shaped my perspective on life, travel, and what truly matters in this world.</p>
+                `,
+                image: "https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=464&q=80",
+                category: "Travel",
+                date: "2023-11-28"
+            },
+            {
+                id: 3,
+                title: "Photography Tips for Beginners",
+                excerpt: "Learn the fundamentals of photography and how to take stunning pictures with any camera.",
+                content: `
+                    <p>Photography is an art form that anyone can learn with practice and patience. Whether you're using a smartphone or a professional DSLR, understanding basic principles can dramatically improve your photos.</p>
+                    
+                    <h3>Essential Tips</h3>
+                    
+                    <p><strong>1. Master the Rule of Thirds:</strong> Imagine your frame divided into nine equal sections. Place important elements along these lines or at their intersections for more compelling compositions.</p>
+                    
+                    <p><strong>2. Understand Lighting:</strong> The golden hour (just after sunrise or before sunset) provides the most flattering natural light. Avoid harsh midday sun when possible.</p>
+                    
+                    <p><strong>3. Focus on Your Subject:</strong> Make sure your main subject is sharp and clear. Use depth of field to blur backgrounds and make your subject stand out.</p>
+                    
+                    <p><strong>4. Practice Daily:</strong> Take your camera everywhere and shoot regularly. The more you practice, the more intuitive photography becomes.</p>
+                    
+                    <p>Remember, the best camera is the one you have with you. Start shooting, keep learning, and most importantly, have fun with it!</p>
+                `,
+                image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1168&q=80",
+                category: "Photography",
+                date: "2023-11-25"
+            },
+            {
+                id: 4,
+                title: "Building Better Habits for Success",
+                excerpt: "Discover practical strategies to develop habits that stick and drive meaningful progress.",
+                content: `
+                    <p>Success isn't about grand gestures or overnight transformations. It's about the small, consistent actions we take every day that compound over time into remarkable results.</p>
+                    
+                    <h3>The Science of Habit Formation</h3>
+                    <p>Habits follow a simple loop: cue, routine, reward. Understanding this cycle helps us build better habits and break bad ones.</p>
+                    
+                    <p><strong>Start Small:</strong> Begin with habits so small they seem almost trivial. Want to read more? Start with just one page a day. The key is consistency, not intensity.</p>
+                    
+                    <p><strong>Stack Your Habits:</strong> Attach new habits to existing ones. After I pour my morning coffee, I write in my journal for five minutes.</p>
+                    
+                    <p><strong>Track Your Progress:</strong> What gets measured gets managed. Use a simple habit tracker to maintain accountability.</p>
+                    
+                    <p>Remember, habits are not a finish line to be crossed, but a lifestyle to be lived. Focus on becoming the type of person who does these things naturally.</p>
+                `,
+                image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80",
+                category: "Personal Growth",
+                date: "2023-11-22"
+            },
+            {
+                id: 5,
+                title: "The Art of Minimalist Design",
+                excerpt: "How less can be more when it comes to creating beautiful, functional designs.",
+                content: `
+                    <p>In a world full of noise and clutter, minimalist design stands as a beacon of clarity and purpose. It's not about having less for the sake of less, but about having exactly what you need, nothing more, nothing less.</p>
+                    
+                    <h3>Principles of Minimalist Design</h3>
+                    
+                    <p><strong>1. Intentionality:</strong> Every element should have a purpose. If it doesn't serve a function or enhance the user experience, it should be removed.</p>
+                    
+                    <p><strong>2. White Space:</strong> Empty space isn't wasted space. It gives elements room to breathe and helps guide the user's attention to what matters most.</p>
+                    
+                    <p><strong>3. Typography:</strong> With fewer elements competing for attention, typography becomes crucial. Choose fonts that are both beautiful and highly readable.</p>
+                    
+                    <p><strong>4. Color Restraint:</strong> Limit your color palette to 2-3 colors maximum. When everything is highlighted, nothing stands out.</p>
+                    
+                    <p>Minimalist design isn't about being boring or sterile. It's about creating designs that are elegant, functional, and timeless.</p>
+                `,
+                image: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                category: "Design",
+                date: "2023-11-20"
+            }
+        ];
+
+        // Categories Data
+        const categories = [
+            {
+                name: "Technology",
+                description: "Latest trends in web development, programming, and tech innovation",
+                icon: "fas fa-code",
+                count: articles.filter(a => a.category === "Technology").length
+            },
+            {
+                name: "Travel",
+                description: "Adventures, destinations, and travel tips from around the world",
+                icon: "fas fa-plane",
+                count: articles.filter(a => a.category === "Travel").length
+            },
+            {
+                name: "Photography",
+                description: "Tips, techniques, and inspiration for capturing beautiful moments",
+                icon: "fas fa-camera",
+                count: articles.filter(a => a.category === "Photography").length
+            },
+            {
+                name: "Personal Growth",
+                description: "Self-improvement, productivity, and life lessons",
+                icon: "fas fa-seedling",
+                count: articles.filter(a => a.category === "Personal Growth").length
+            },
+            {
+                name: "Design",
+                description: "UI/UX design principles, trends, and creative inspiration",
+                icon: "fas fa-palette",
+                count: articles.filter(a => a.category === "Design").length
+            }
+        ];
+
+        // Navigation System
+        function initializeNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            const footerLinks = document.querySelectorAll('[data-section]');
+
+            // Handle navigation clicks
+            [...navLinks, ...footerLinks].forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetSection = link.getAttribute('data-section');
+                    showSection(targetSection);
+                });
+            });
+
+            // Handle explore articles button
+            const exploreBtn = document.querySelector('[data-section="articles"]');
+            if (exploreBtn) {
+                exploreBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showSection('articles');
+                });
+            }
+        }
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = document.querySelector(`[data-section="${sectionName}"]`);
+            if (activeLink && activeLink.classList.contains('nav-link')) {
+                activeLink.classList.add('active');
+            }
+
+            // Close mobile menu if open
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Articles System
+        function loadArticles() {
+            loadRecentArticles();
+            loadAllArticles();
+        }
+
+        function loadRecentArticles() {
+            const container = document.getElementById('recentArticles');
+            const recentArticles = articles.slice(0, 3); // Show only first 3 articles
+            
+            container.innerHTML = recentArticles.map(article => createArticleCard(article)).join('');
+        }
+
+        function loadAllArticles() {
+            const container = document.getElementById('allArticles');
+            container.innerHTML = articles.map(article => createArticleCard(article)).join('');
+        }
+
+        function createArticleCard(article) {
+            return `
+                <article class="blog-card" onclick="openArticleModal(${article.id})">
+                    <div class="card-img">
+                        <img src="${article.image}" alt="${article.title}">
+                    </div>
+                    <div class="card-content">
+                        <h3>${article.title}</h3>
+                        <p>${article.excerpt}</p>
+                        <a href="#" class="read-more" onclick="event.stopPropagation(); openArticleModal(${article.id})">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            `;
+        }
+
+        // Article Modal System
+        function openArticleModal(articleId) {
+            const article = articles.find(a => a.id === articleId);
+            if (!article) return;
+
+            document.getElementById('modalImage').src = article.image;
+            document.getElementById('modalTitle').textContent = article.title;
+            document.getElementById('modalDate').innerHTML = `<i class="fas fa-calendar"></i> ${formatDate(article.date)}`;
+            document.getElementById('modalCategory').innerHTML = `<i class="fas fa-tag"></i> ${article.category}`;
+            document.getElementById('modalContent').innerHTML = article.content;
+
+            const modal = document.getElementById('articleModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('articleModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Categories System
+        function loadCategories() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = categories.map(category => createCategoryCard(category)).join('');
+        }
+
+        function createCategoryCard(category) {
+            return `
+                <div class="blog-card" onclick="filterByCategory('${category.name}')">
+                    <div class="card-content" style="text-align: center; padding: 2rem;">
+                        <i class="${category.icon}" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>${category.name}</h3>
+                        <p>${category.description}</p>
+                        <p style="font-weight: 500; color: var(--primary);">${category.count} article${category.count !== 1 ? 's' : ''}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterByCategory(categoryName) {
+            const filteredArticles = articles.filter(article => article.category === categoryName);
+            const container = document.getElementById('allArticles');
+            
+            container.innerHTML = filteredArticles.map(article => createArticleCard(article)).join('');
+            
+            // Show articles section
+            showSection('articles');
+            
+            // Update section title
+            const sectionTitle = document.querySelector('#articles .section-title');
+            sectionTitle.textContent = `${categoryName} Articles`;
+            
+            // Add back button
+            if (!document.querySelector('.back-button')) {
+                const backButton = document.createElement('button');
+                backButton.className = 'btn back-button';
+                backButton.innerHTML = '<i class="fas fa-arrow-left"></i> View All Articles';
+                backButton.style.marginBottom = '2rem';
+                backButton.onclick = () => {
+                    loadAllArticles();
+                    sectionTitle.textContent = 'All Articles';
+                    backButton.remove();
+                };
+                
+                container.parentNode.insertBefore(backButton, container);
+            }
+        }
+
+        // Forms System
+        function initializeForms() {
+            // Newsletter form
+            const newsletterForm = document.getElementById('newsletterForm');
+            newsletterForm.addEventListener('submit', handleNewsletterSubmit);
+
+            // Contact form
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', handleContactSubmit);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('newsletterSuccess').style.display = 'block';
+                document.getElementById('newsletterEmail').value = '';
+                
+                setTimeout(() => {
+                    document.getElementById('newsletterSuccess').style.display = 'none';
+                }, 3000);
+            }, 500);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            // Simulate API call
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Thank you for your message! I\'ll get back to you soon. 📧');
+                e.target.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 1000);
+        }
+
+        // Dark Mode System
+        function initializeDarkMode() {
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const body = document.body;
+            
+            // Check for saved preference
+            const savedTheme = localStorage.getItem('darkMode');
+            if (savedTheme === 'enabled') {
+                body.classList.add('dark-mode');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+
+            darkModeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                
+                if (body.classList.contains('dark-mode')) {
+                    darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    localStorage.setItem('darkMode', 'enabled');
+                } else {
+                    darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    localStorage.setItem('darkMode', 'disabled');
+                }
+            });
+        }
+
+        // Mobile Menu System
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                
+                // Update button icon
+                const icon = mobileMenuBtn.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.className = 'fas fa-times';
+                } else {
+                    icon.className = 'fas fa-bars';
+                }
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('nav') && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+                }
+            });
+        }
+
+        // Animation System
+        function initializeAnimations() {
+            // Intersection Observer for scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe elements for animation
+            document.querySelectorAll('.blog-card, .about-me, .newsletter, .contact-form').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+
+        // Utility Functions
+        function showSocialAlert(platform) {
+            alert(`Thanks for your interest! My ${platform} profile will be available soon. 🚀`);
+        }
+
+        // Modal Event Listeners
+        function initializeModal() {
+            const modal = document.getElementById('articleModal');
+            const closeBtn = document.getElementById('modalClose');
+
+            closeBtn.addEventListener('click', closeArticleModal);
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeArticleModal();
+                }
+            });
+
+            // Close modal with escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeArticleModal();
+                }
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNavigation();
+            loadArticles();
+            loadCategories();
+            initializeForms();
+            initializeDarkMode();
+            initializeMobileMenu();
+            initializeAnimations();
+            initializeModal();
+            
+            // Set initial theme
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const savedTheme = localStorage.getItem('darkMode');
+            
+            if (savedTheme === null && prefersDarkScheme.matches) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkModeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(e) {
+            // Handle browser navigation if needed
+        });
+    </script>
+</body>
+</html>
